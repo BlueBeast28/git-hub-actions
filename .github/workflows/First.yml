@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Print Hello World
-        run: echo "Hello World! My first GitHub Actions workflow."
+        run: echo "Hello World!, ${{vars.Name}}."
 
   build:
     runs-on: ubuntu-latest
