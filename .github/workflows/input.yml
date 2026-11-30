@@ -1,0 +1,19 @@
+name: Input Practice
+
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: Enter your name
+        required: true
+        type: string
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Username
+        env:
+          USER_NAME: ${{ inputs.username }}
+        run: echo "Hello $USER_NAME"
