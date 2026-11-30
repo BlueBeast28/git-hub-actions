@@ -1,10 +1,35 @@
-name: Input Practice
+# name: Input Practice
+
+# on:
+#   workflow_dispatch:
+#     inputs:
+#       username:
+#         description: Enter your name
+#         required: true
+#         type: string
+
+# jobs:
+#   hello:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Print Username
+#         env:
+#           USER_NAME: ${{ inputs.username }}
+#         run: echo "Hello $USER_NAME"
+
+name: Multiple Input Practice
 
 on:
   workflow_dispatch:
     inputs:
-      username:
-        description: Enter your name
+      first_name:
+        description: Enter your first name
+        required: true
+        type: string
+
+      last_name:
+        description: Enter your last name
         required: true
         type: string
 
@@ -13,7 +38,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print Username
+      - name: Print Full Name
         env:
-          USER_NAME: ${{ inputs.username }}
-        run: echo "Hello $USER_NAME"
+          FIRST_NAME: ${{ inputs.first_name }}
+          LAST_NAME: ${{ inputs.last_name }}
+
+        run: echo "Hello $FIRST_NAME $LAST_NAME"
