@@ -6,39 +6,15 @@ on:
       - main
 
 jobs:
-  hello:
+  access-file:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print Hello World
-        run: echo "Hello World!, ${{vars.Name}}."
+      - name: Checkout My Repository
+        uses: actions/checkout@v4
 
-  build:
-    runs-on: ubuntu-latest
+      - name: List Files
+        run: ls -la
 
-    steps:
-      - name: Build Application
-        run: echo "Building the application"
-
-  test:
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - name: Test Application
-        run: echo "Testing the application"
-
-  security:
-    runs-on: ubuntu-latest
-    needs: test
-
-    steps:
-      - name: Security Scan
-        run: echo "Scanning for vulnerabilities"
-
-  deploy:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Deploy Application
-        run: echo "Deploying the application"
+      - name: Read My File
+        run: cat hello.txt
