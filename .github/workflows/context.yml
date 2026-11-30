@@ -1,0 +1,24 @@
+name: Context Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  information:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display GitHub Information
+        env:
+          USER_NAME: ${{ github.actor }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          WORKFLOW: ${{ github.workflow }}
+
+        run: |
+          echo "User: $USER_NAME"
+          echo "Repository: $REPOSITORY"
+          echo "Branch: $BRANCH"
+          echo "Event: $EVENT"
+          echo "Workflow: $WORKFLOW"
